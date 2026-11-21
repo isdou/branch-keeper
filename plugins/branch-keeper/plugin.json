@@ -1,3 +1,28 @@
 {
-  "name": "branch-keeper"
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "branch-keeper",
+  "displayName": "Branch Keeper",
+  "version": "1.0.0",
+  "description": "Preserve valuable product directions you aren't pursuing right now, track lifecycle and blockers in local SQLite, and resume them cleanly later.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Scan this conversation for valuable product directions we are parking for later",
+    "Show my unfinished Branch Keeper board grouped by project and attention state",
+    "Resume a parked product branch with a clean continuation prompt"
+  ],
+  "author": {
+    "name": "isdou",
+    "url": "https://isdou.site"
+  },
+  "homepage": "https://github.com/isdou/branch-keeper",
+  "repository": "https://github.com/isdou/branch-keeper",
+  "license": "MIT",
+  "keywords": [
+    "product-direction",
+    "decision-branches",
+    "workflow",
+    "local-first",
+    "sqlite",
+    "mcp"
+  ]
 }
