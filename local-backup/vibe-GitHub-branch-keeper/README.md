@@ -1,0 +1,1 @@
+Local uncommitted changes and untracked files saved before Desktop cleanup on 2026-12-09. Original branch commits are stored in sibling branch-* refs under local-backup/vibe-GitHub-branch-keeper-20261209/.

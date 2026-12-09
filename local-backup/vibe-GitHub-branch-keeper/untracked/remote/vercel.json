@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/mcp" },
+    { "source": "/health", "destination": "/api/health" },
+    { "source": "/oauth/:path*", "destination": "/api/oauth/:path*" },
+    { "source": "/.well-known/:path*", "destination": "/api/.well-known/:path*" }
+  }
+}
