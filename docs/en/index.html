@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Branch Keeper — Save &amp; Resume Deferred Product Decision Branches | Codex &amp; Antigravity MCP</title>
+    <meta name="description" content="Open-source MCP plugin for Codex and Google Antigravity that captures deferred product directions with explicit human confirmation — why it matters, why not now, revisit trigger, and clean resume prompts in SQLite." />
+    <meta name="keywords" content="Branch Keeper,Codex plugin,Antigravity MCP,MCP server,product decision branches,Intent-Preserving Protocol,SQLite MCP,AI workflow" />
+    <link rel="canonical" href="https://branch.isdou.dev/en/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://branch.isdou.dev/" />
+    <link rel="alternate" hreflang="en" href="https://branch.isdou.dev/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://branch.isdou.dev/" />
+    <link rel="icon" type="image/svg+xml" href="../logo.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:site_name" content="Branch Keeper · isdou" />
+    <meta property="og:title" content="Branch Keeper — Save &amp; Resume Deferred Product Decision Branches | Codex &amp; Antigravity MCP" />
+    <meta property="og:description" content="Open-source MCP plugin for Codex and Google Antigravity that captures deferred product directions with explicit human confirmation — why it matters, why not now, revisit trigger, and clean resume prompts in SQLite." />
+    <meta property="og:url" content="https://branch.isdou.dev/en/" />
+    <meta property="og:image" content="https://colab.isdou.dev/hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Branch Keeper — Save &amp; Resume Deferred Product Decision Branches | Codex &amp; Antigravity MCP" />
+    <meta name="twitter:description" content="Open-source MCP plugin for Codex and Google Antigravity that captures deferred product directions with explicit human confirmation — why it matters, why not now, revisit trigger, and clean resume prompts in SQLite." />
+    <meta name="twitter:image" content="https://colab.isdou.dev/hero.png" />
+    <link rel="stylesheet" href="../style.css" />
+    <style>:root { --brand-accent: #0f766e; --brand-accent-strong: #115e59; }</style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://branch.isdou.dev/en/#software",
+      "name": "Branch Keeper",
+      "alternateName": [
+        "branch-keeper",
+        "Branch Keeper MCP"
+      ],
+      "description": "Open-source MCP plugin for Codex and Google Antigravity that captures deferred product directions with explicit human confirmation — why it matters, why not now, revisit trigger, and clean resume prompts in SQLite.",
+      "url": "https://branch.isdou.dev/en/",
+      "downloadUrl": "https://github.com/isdou/branch-keeper/releases",
+      "softwareVersion": "0.2.0",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Windows, Linux",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "license": "https://github.com/isdou/branch-keeper/blob/main/LICENSE",
+      "featureList": [
+        "Preserve Non-Chosen Branches: Structurally capture why an idea is worth keeping, why not now, what event should trigger a revisit, and the exact next question to explore.",
+        "Explicit Human Confirmation: Built on the Intent-Preserving Protocol (IPP): no silent saves, no AI auto-decisions. Every parked branch is explicitly confirmed by the builder.",
+        "Clean Context-Free Resume: Restore a deferred direction into a fresh coding or product session via resume_branch without transcript baggage or context drift, and log outcomes."
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://isdou.com/#chaselyn",
+        "name": "Chaselyn",
+        "alternateName": "isdou",
+        "url": "https://isdou.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://isdou.com/#isdou",
+        "name": "isdou",
+        "url": "https://isdou.com/"
+      },
+      "sameAs": [
+        "https://github.com/isdou/branch-keeper"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://branch.isdou.dev/en/#install",
+      "name": "Install Branch Keeper for Codex or Antigravity",
+      "totalTime": "PT1M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Check prerequisites",
+          "text": "Ensure Node.js 18+ and Python 3.10+ are available."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Install plugin",
+          "text": "Run codex plugin marketplace add isdou/branch-keeper@v0.2.0 && codex plugin add branch-keeper@branch-keeper, or symlink plugins/branch-keeper into ~/.gemini/config/plugins/branch-keeper for Antigravity."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://branch.isdou.dev/en/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is Branch Keeper different from general AI memory plugins?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Instead of silently indexing every chat line, Branch Keeper explicitly captures high-signal deferred product directions only when you confirm them, together with rationale and revisit triggers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is data stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Everything is stored locally in an inspectable SQLite database on your machine with zero cloud sync required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI hosts are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ships with native Codex plugin packaging, Antigravity plugin.json + MCP config, standard stdio MCP server, and an optional local Companion board."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./"><img src="../logo.svg" alt="Branch Keeper Logo" /><span>Branch Keeper</span></a>
+        <nav class="nav" aria-label="Main Navigation">
+          <a class="hide-sm" href="#features">Features</a>
+          <a class="hide-sm" href="#specs">Capabilities</a>
+          <a class="hide-sm" href="#install">Install</a>
+          <a class="hide-sm" href="#faq">FAQ</a>
+          <a href="https://github.com/isdou/branch-keeper">GitHub</a>
+          <a class="lang-pill" href="../">中文</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-badge">Codex &amp; Antigravity MCP · IPP Compliant · MIT</div>
+        <h1>Save the Product Directions You Are Not Taking Yet</h1>
+        <p class="subtitle">When an AI session branches into several promising ideas, you pursue one and lose the rest to chat history. Branch Keeper preserves deferred directions in local SQLite with reasons, revisit triggers, and clean resume paths.</p>
+
+        <div class="install-box">
+          <code class="install-cmd" id="install-cmd">codex plugin marketplace add isdou/branch-keeper@v0.2.0 &amp;&amp; codex plugin add branch-keeper@branch-keeper</code>
+          <button class="btn btn-primary" type="button" id="copy-btn">Copy Command</button>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="https://github.com/isdou/branch-keeper">GitHub</a>
+          
+          <a class="btn btn-ghost" href="../llms.txt">llms.txt</a>
+          <a class="btn btn-ghost" href="https://isdou.dev/">isdou.dev</a>
+        </div>
+
+        
+      </section>
+
+      <section id="features">
+        <h2>Why Branch Keeper?</h2>
+        <p class="section-lead">Not a generic AI memory dump or todo list — a focused decision-branch tool built for product and architecture work.</p>
+        <div class="cards-3">
+          <article class="card"><h3>Preserve Non-Chosen Branches</h3><p>Structurally capture why an idea is worth keeping, why not now, what event should trigger a revisit, and the exact next question to explore.</p></article>
+          <article class="card"><h3>Explicit Human Confirmation</h3><p>Built on the Intent-Preserving Protocol (IPP): no silent saves, no AI auto-decisions. Every parked branch is explicitly confirmed by the builder.</p></article>
+          <article class="card"><h3>Clean Context-Free Resume</h3><p>Restore a deferred direction into a fresh coding or product session via resume_branch without transcript baggage or context drift, and log outcomes.</p></article>
+        </div>
+      </section>
+
+      <section id="specs">
+        <h2>8 Local MCP Tools</h2>
+        <p class="section-lead">Zero external dependencies — powered by Python 3 standard library SQLite and a lightweight Node.js launcher.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>MCP Tool</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>park_branches</td><td>Save one or more confirmed deferred product directions with duplicate detection</td></tr>
+              <tr><td>list_branches</td><td>List saved branches filtered by project, status, and attention state</td></tr>
+              <tr><td>search_branches</td><td>Search deferred directions and rationale across projects</td></tr>
+              <tr><td>get_branch</td><td>Inspect a branch record, event timeline, and past resume sessions</td></tr>
+              <tr><td>update_branch</td><td>Update status, revisit trigger, priority, or notes</td></tr>
+              <tr><td>resume_branch</td><td>Generate a clean resume prompt for discussion or execution in a new task</td></tr>
+              <tr><td>record_resume_result</td><td>Record outcomes after resuming a branch to close the loop</td></tr>
+              <tr><td>render_branch_board</td><td>Render a structured overview board of active deferred branches</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="install">
+        <h2>Quick Install</h2>
+        <p class="section-lead">Cross-platform (macOS, Linux, Windows). Requires Node.js 18+ and Python 3.10+ with zero third-party packages.</p>
+        <div class="card">
+          <h3>Codex Plugin</h3><div class="code-block">codex plugin marketplace add isdou/branch-keeper@v0.2.0
+codex plugin add branch-keeper@branch-keeper</div>
+          <h3>Antigravity Plugin</h3><div class="code-block">git clone https://github.com/isdou/branch-keeper.git ~/.gemini/branch-keeper-repo
+ln -s ~/.gemini/branch-keeper-repo/plugins/branch-keeper ~/.gemini/config/plugins/branch-keeper</div>
+          <p>Also runnable directly via Python stdio MCP or Docker for any Model Context Protocol client.</p>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          <article class="faq-item"><h3>How is Branch Keeper different from general AI memory plugins?</h3><p>Instead of silently indexing every chat line, Branch Keeper explicitly captures high-signal deferred product directions only when you confirm them, together with rationale and revisit triggers.</p></article>
+          <article class="faq-item"><h3>Where is data stored?</h3><p>Everything is stored locally in an inspectable SQLite database on your machine with zero cloud sync required.</p></article>
+          <article class="faq-item"><h3>Which AI hosts are supported?</h3><p>Ships with native Codex plugin packaging, Antigravity plugin.json + MCP config, standard stdio MCP server, and an optional local Companion board.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 <a href="https://isdou.com/">isdou (Chaselyn)</a> · Branch Keeper (MIT)</span>
+        <div class="footer-links">
+          <a href="../">中文</a>
+          <a href="https://github.com/isdou/branch-keeper">GitHub</a>
+          
+          <a href="../llms.txt">llms.txt</a>
+          <a href="../llms-full.txt">llms-full.txt</a>
+          <a href="../sitemap.xml">sitemap.xml</a>
+          <a href="https://isdou.dev/">isdou.dev</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('copy-btn');
+      const cmd = document.getElementById('install-cmd')?.textContent?.trim() || '';
+      btn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(cmd);
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => (btn.textContent = 'Copy Command'), 1800);
+        } catch {
+          btn.textContent = 'Copy manually';
+        }
+      });
+    </script>
+  </body>
+</html>

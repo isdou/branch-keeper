@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="bk-bg" x1="26" y1="26" x2="230" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- 10% safe padding baked in (26px inset on 256x256 canvas) -->
+  <rect x="26" y="26" width="204" height="204" rx="48" fill="url(#bk-bg)"/>
+  <!-- Main trunk -->
+  <path d="M92 78 V178" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+  <!-- Parked branch curve -->
+  <path d="M92 146 C92 114, 164 126, 164 94" stroke="#FEF3C7" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- Root & active nodes -->
+  <circle cx="92" cy="78" r="16" fill="#FFFFFF"/>
+  <circle cx="92" cy="178" r="16" fill="#FFFFFF"/>
+  <!-- Parked branch node -->
+  <circle cx="164" cy="94" r="18" fill="#FFFFFF"/>
+  <circle cx="164" cy="94" r="7" fill="#D97706"/>
+</svg>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Branch Keeper — AI 对话产品决策分支保存与无损恢复插件 | Codex &amp; Antigravity MCP</title>
+    <meta name="description" content="Branch Keeper 是面向 Codex 与 Antigravity 的开源 MCP 插件：在 AI 讨论分叉出多个好方向时，经人工确认结构化保存暂缓方向、原因、重访触发条件与下一步问题，随时在新会话无损恢复。遵循 IPP 协议。" />
+    <meta name="keywords" content="Branch Keeper,Codex plugin,Antigravity MCP,产品决策分支,AI 会话管理,Intent-Preserving Protocol,IPP,SQLite MCP,decision branch" />
+    <link rel="canonical" href="https://branch.isdou.dev/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://branch.isdou.dev/" />
+    <link rel="alternate" hreflang="en" href="https://branch.isdou.dev/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://branch.isdou.dev/" />
+    <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Branch Keeper · isdou" />
+    <meta property="og:title" content="Branch Keeper — AI 对话产品决策分支保存与无损恢复插件 | Codex &amp; Antigravity MCP" />
+    <meta property="og:description" content="Branch Keeper 是面向 Codex 与 Antigravity 的开源 MCP 插件：在 AI 讨论分叉出多个好方向时，经人工确认结构化保存暂缓方向、原因、重访触发条件与下一步问题，随时在新会话无损恢复。遵循 IPP 协议。" />
+    <meta property="og:url" content="https://branch.isdou.dev/" />
+    <meta property="og:image" content="https://colab.isdou.dev/hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Branch Keeper — AI 对话产品决策分支保存与无损恢复插件 | Codex &amp; Antigravity MCP" />
+    <meta name="twitter:description" content="Branch Keeper 是面向 Codex 与 Antigravity 的开源 MCP 插件：在 AI 讨论分叉出多个好方向时，经人工确认结构化保存暂缓方向、原因、重访触发条件与下一步问题，随时在新会话无损恢复。遵循 IPP 协议。" />
+    <meta name="twitter:image" content="https://colab.isdou.dev/hero.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <style>:root { --brand-accent: #0f766e; --brand-accent-strong: #115e59; }</style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://branch.isdou.dev/#software",
+      "name": "Branch Keeper",
+      "alternateName": [
+        "branch-keeper",
+        "Branch Keeper MCP"
+      ],
+      "description": "Branch Keeper 是面向 Codex 与 Antigravity 的开源 MCP 插件：在 AI 讨论分叉出多个好方向时，经人工确认结构化保存暂缓方向、原因、重访触发条件与下一步问题，随时在新会话无损恢复。遵循 IPP 协议。",
+      "url": "https://branch.isdou.dev/",
+      "downloadUrl": "https://github.com/isdou/branch-keeper/releases",
+      "softwareVersion": "0.2.0",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Windows, Linux",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "license": "https://github.com/isdou/branch-keeper/blob/main/LICENSE",
+      "featureList": [
+        "结构化保存未选分支: 清晰记录「为什么值得保留」「为什么现在不做」「什么触发条件该重访」以及恢复时的第一个可执行问题，告别灵感丢失在长对话里。",
+        "人工显式确认 · 零静默写入: 遵循 Intent-Preserving Protocol（IPP）：绝不静默保存或由 AI 擅自拍板，每条分支的入库与状态流转都经过构建者确认。",
+        "干净恢复到新会话: 通过 resume_branch 生成零包袱、无上下文漂移的精炼恢复提示词与任务上下文，直接在干净的新会话里接着推进，并追踪恢复结果。"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://isdou.com/#chaselyn",
+        "name": "Chaselyn",
+        "alternateName": "isdou",
+        "url": "https://isdou.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://isdou.com/#isdou",
+        "name": "isdou",
+        "url": "https://isdou.com/"
+      },
+      "sameAs": [
+        "https://github.com/isdou/branch-keeper"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://branch.isdou.dev/#install",
+      "name": "在 Codex 或 Antigravity 中安装 Branch Keeper",
+      "totalTime": "PT1M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "确认运行环境",
+          "text": "确保本机已安装 Node.js 18+ 与 Python 3.10+。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "安装插件",
+          "text": "在 Codex 中执行 codex plugin marketplace add isdou/branch-keeper@v0.2.0 && codex plugin add branch-keeper@branch-keeper；Antigravity 用户可将 plugins/branch-keeper 链接到 ~/.gemini/config/plugins/branch-keeper。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://branch.isdou.dev/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Branch Keeper 和普通 AI 记忆插件有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它不抓取全部聊天内容做黑盒向量检索，而是专门在「探索分叉」时刻，经你明确确认后只存高价值的未选产品方向、暂缓原因与重访触发器。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "数据存在哪里？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "全部存储在本地 SQLite 数据库中，完全本地优先、可检视、零云端上传。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持 Antigravity 之外的工具吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持。同时提供 Codex 插件清单、Antigravity plugin.json、标准 MCP stdio 服务以及可选 Companion 网页看板。"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./"><img src="./logo.svg" alt="Branch Keeper Logo" /><span>Branch Keeper</span></a>
+        <nav class="nav" aria-label="主导航">
+          <a class="hide-sm" href="#features">核心能力</a>
+          <a class="hide-sm" href="#specs">功能清单</a>
+          <a class="hide-sm" href="#install">快速安装</a>
+          <a class="hide-sm" href="#faq">FAQ</a>
+          <a href="https://github.com/isdou/branch-keeper">GitHub</a>
+          <a class="lang-pill" href="./en/">EN</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-badge">Codex &amp; Antigravity MCP · IPP 协议 · MIT 开源</div>
+        <h1>留住那些「现在不做、但值得以后做」的产品方向</h1>
+        <p class="subtitle">当 AI 对话碰撞出多个有潜力的方案时，你通常会选一条继续深入，其余想法则沉入聊天记录。Branch Keeper 将暂缓方向结构化保存在本地 SQLite，并附带原因、重访时机与可执行的恢复入口。</p>
+
+        <div class="install-box">
+          <code class="install-cmd" id="install-cmd">codex plugin marketplace add isdou/branch-keeper@v0.2.0 &amp;&amp; codex plugin add branch-keeper@branch-keeper</code>
+          <button class="btn btn-primary" type="button" id="copy-btn">复制安装命令</button>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="https://github.com/isdou/branch-keeper">GitHub</a>
+          
+          <a class="btn btn-ghost" href="./llms.txt">llms.txt</a>
+          <a class="btn btn-ghost" href="https://isdou.dev/">isdou.dev</a>
+        </div>
+
+        
+      </section>
+
+      <section id="features">
+        <h2>为什么用 Branch Keeper？</h2>
+        <p class="section-lead">不是泛化的 AI 记忆库或待办清单，而是专为产品与架构探索打造的轻量化决策分支工具。</p>
+        <div class="cards-3">
+          <article class="card"><h3>结构化保存未选分支</h3><p>清晰记录「为什么值得保留」「为什么现在不做」「什么触发条件该重访」以及恢复时的第一个可执行问题，告别灵感丢失在长对话里。</p></article>
+          <article class="card"><h3>人工显式确认 · 零静默写入</h3><p>遵循 Intent-Preserving Protocol（IPP）：绝不静默保存或由 AI 擅自拍板，每条分支的入库与状态流转都经过构建者确认。</p></article>
+          <article class="card"><h3>干净恢复到新会话</h3><p>通过 resume_branch 生成零包袱、无上下文漂移的精炼恢复提示词与任务上下文，直接在干净的新会话里接着推进，并追踪恢复结果。</p></article>
+        </div>
+      </section>
+
+      <section id="specs">
+        <h2>8 个本地 MCP 工具</h2>
+        <p class="section-lead">基于纯 Python 3 标准库 + 本地 SQLite 与 Node.js 启动器实现，零外部依赖。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>MCP 工具</th><th>功能说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>park_branches</td><td>经用户确认后将一个或多个暂缓产品方向结构化入库（含去重检测）</td></tr>
+              <tr><td>list_branches</td><td>按项目、状态与关注度列出本地保存的决策分支</td></tr>
+              <tr><td>search_branches</td><td>按关键词快速检索历史暂缓方向与上下文</td></tr>
+              <tr><td>get_branch</td><td>查看单条分支完整详情、时间线事件与恢复记录</td></tr>
+              <tr><td>update_branch</td><td>更新分支状态、触发条件、优先级或补充备注</td></tr>
+              <tr><td>resume_branch</td><td>生成干净的讨论/执行恢复上下文，在新任务中无损重启该方向</td></tr>
+              <tr><td>record_resume_result</td><td>记录分支恢复后的决策与落地结果，形成完整闭环</td></tr>
+              <tr><td>render_branch_board</td><td>渲染可视化分支看板，总览项目全部待重访方向</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="install">
+        <h2>快速安装</h2>
+        <p class="section-lead">跨平台支持 macOS / Linux / Windows，仅需 Node.js 18+ 与 Python 3.10+（纯标准库，零第三方依赖）。</p>
+        <div class="card">
+          <h3>Codex 插件安装</h3><div class="code-block">codex plugin marketplace add isdou/branch-keeper@v0.2.0
+codex plugin add branch-keeper@branch-keeper</div>
+          <h3>Antigravity 插件安装</h3><div class="code-block">git clone https://github.com/isdou/branch-keeper.git ~/.gemini/branch-keeper-repo
+ln -s ~/.gemini/branch-keeper-repo/plugins/branch-keeper ~/.gemini/config/plugins/branch-keeper</div>
+          <p>支持通过 Docker 或 stdio 直接作为标准 MCP Server 接入任意 MCP 客户端（Claude Desktop、Cursor 等）。</p>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>常见问题（FAQ）</h2>
+        <div class="faq-list">
+          <article class="faq-item"><h3>Branch Keeper 和普通 AI 记忆插件有什么区别？</h3><p>它不抓取全部聊天内容做黑盒向量检索，而是专门在「探索分叉」时刻，经你明确确认后只存高价值的未选产品方向、暂缓原因与重访触发器。</p></article>
+          <article class="faq-item"><h3>数据存在哪里？</h3><p>全部存储在本地 SQLite 数据库中，完全本地优先、可检视、零云端上传。</p></article>
+          <article class="faq-item"><h3>支持 Antigravity 之外的工具吗？</h3><p>支持。同时提供 Codex 插件清单、Antigravity plugin.json、标准 MCP stdio 服务以及可选 Companion 网页看板。</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 <a href="https://isdou.com/">isdou (Chaselyn)</a> · Branch Keeper (MIT)</span>
+        <div class="footer-links">
+          <a href="./en/">English</a>
+          <a href="https://github.com/isdou/branch-keeper">GitHub</a>
+          
+          <a href="./llms.txt">llms.txt</a>
+          <a href="./llms-full.txt">llms-full.txt</a>
+          <a href="./sitemap.xml">sitemap.xml</a>
+          <a href="https://isdou.dev/">isdou.dev</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('copy-btn');
+      const cmd = document.getElementById('install-cmd')?.textContent?.trim() || '';
+      btn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(cmd);
+          btn.textContent = '已复制 ✓';
+          setTimeout(() => (btn.textContent = '复制安装命令'), 1800);
+        } catch {
+          btn.textContent = '请手动复制';
+        }
+      });
+    </script>
+  </body>
+</html>
